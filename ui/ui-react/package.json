@@ -21,12 +21,12 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@dqa-ai-solutions/ui-kit": "^0.71.0",
+    "@dqa-ai-solutions/ui-kit": "^0.72.0",
     "react": ">=18"
   },
   "devDependencies": {
     "@dqa-ai-solutions/core-runtime": "^0.2.0",
-    "@dqa-ai-solutions/ui-kit": "^0.71.0",
+    "@dqa-ai-solutions/ui-kit": "^0.72.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^25.3.5",
     "@types/react": "^19.2.0",

@@ -14,3 +14,15 @@ export {
   type ActionTier, type ActionFacts, type DisabledReason, type ActionView,
   actionViews, actionBar, primaryOf, inSightCount, VISIBLE_SECONDARY, TIER_PAINT, type ActionBar, type ActionSurface,
 } from './action.js'
+
+// Đặc tả phần tử và CSS cho các class `fos-*` — sinh được từ chính gói runtime.
+export {
+  type Surface, type Token, type TextRole, type TextSpec,
+  type ButtonSpec, type FieldSpec, type TabSpec, type TableSpec, type MenuItemSpec,
+  textSpec, buttonSpec, fieldSpec, tabSpec, tableSpec, menuItemSpec,
+  SURFACES, TEXT_ROLES,
+} from './spec.js'
+export { emitComponentCss, type ComponentCssOptions } from './component-css.js'
+export {
+  emitStylesheet, emitBaseCss, emitLayoutCss, type StylesheetOptions,
+} from './stylesheet.js'

@@ -25,7 +25,7 @@ const COPIES = {
   'agent-runtime': [
     ['@dqa-ai-solutions/ingest-documents', 'schemas', 'dist/ingest-documents/schemas'],
   ],
-  'ui-runtime': ['tokens.css', 'tokens.generated.css', 'tokens.dark.css', 'tokens.high.css']
+  'ui-runtime': ['tokens.css', 'tokens.generated.css', 'tokens.dark.css', 'tokens.high.css', 'kit.css']
     .map((f) => ['@dqa-ai-solutions/ui-kit', `dist/${f}`, `dist/${f}`]),
 }
 const which = process.argv[2]
