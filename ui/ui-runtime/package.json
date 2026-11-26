@@ -1,0 +1,77 @@
+{
+  "name": "@dqa-ai-solutions/ui-runtime",
+  "version": "0.2.0",
+  "description": "The screen layer: the kit (tokens, primitives, the lens over a view contract, the shell) at the root and its React renderer at ./react. Stands on @dqa-ai-solutions/core-runtime alone; loads in a browser.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DQASolutions/ui-runtime.git",
+    "directory": "ui/ui-runtime"
+  },
+  "homepage": "https://github.com/DQASolutions/ui-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/DQASolutions/ui-runtime/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "import": "./dist/primitives.js"
+    },
+    "./lens": {
+      "types": "./dist/lens.d.ts",
+      "import": "./dist/lens.js"
+    },
+    "./shell": {
+      "types": "./dist/shell.d.ts",
+      "import": "./dist/shell.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.generated.css": "./dist/tokens.generated.css",
+    "./tokens.dark.css": "./dist/tokens.dark.css",
+    "./tokens.high.css": "./dist/tokens.high.css",
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p . && node ../../scripts/copy-assets.mjs ui-runtime",
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc --noEmit && tsc -p tsconfig.check.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dqa-ai-solutions/ui-kit": "^0.71.0",
+    "@dqa-ai-solutions/ui-react": "^0.74.0"
+  },
+  "devDependencies": {
+    "@dqa-ai-solutions/core-runtime": "^0.2.0",
+    "@types/node": "^25.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "peerDependencies": {
+    "@dqa-ai-solutions/core-runtime": "^0.2.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
