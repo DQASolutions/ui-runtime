@@ -16,6 +16,12 @@ describe('tab — đổi LÁT của màn này', () => {
     expect(el.getAttribute('aria-label')).toBe('Chọn bảng')
   })
 
+  it('hàng thẻ mang lớp `fos-tabs` của nhân, cộng lớp của nơi gọi', () => {
+    expect(box(<Tabs label="x"><Tab icon={<i />}>a</Tab></Tabs>).firstElementChild!.className).toBe('fos-tabs')
+    expect(box(<Tabs label="x" className="fos-tabs--nested"><Tab icon={<i />}>a</Tab></Tabs>)
+      .firstElementChild!.className).toBe('fos-tabs fos-tabs--nested')
+  })
+
   it('thẻ là <button type=button role=tab> mang lớp nhân', () => {
     const b = box(<Tabs label="x"><Tab icon={<i />}>Danh sách</Tab></Tabs>).querySelector('button')!
     expect(b.getAttribute('role')).toBe('tab')

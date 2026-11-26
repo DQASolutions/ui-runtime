@@ -23,4 +23,16 @@ export const DQA_THEME: ThemeDecl = {
   tint: 0.003,
   density: 'cosy',
   radius: 'soft',
+  /** The admin shell: deep cobalt navy, matching the sign-in panel. Same values as `tokens.css`. */
+  shell: {
+    bg: '#08213f',
+    border: '#143a63',
+    'hover-bg': 'rgb(255 255 255 / 6%)',
+    accent: '#00bfff',
+    'accent-contrast': '#0b1220',
+    'active-bg': 'color-mix(in srgb, #00bfff 16%, transparent)', // = accent; written out so a renamed prefix still resolves
+    text: '#b7bac2',
+    'text-muted': '#82868f',
+    'text-strong': '#f5f6f8',
+  },
 }

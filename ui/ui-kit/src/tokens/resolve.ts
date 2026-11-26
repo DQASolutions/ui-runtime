@@ -38,7 +38,10 @@ const AA = 4.5
 
 const KEYS = new Set([
   'scheme', 'primary', 'grey', 'flair', 'tint', 'contrast', 'density', 'radius', 'font', 'tones',
-  'chart', 'text',
+  'chart', 'text', 'shell',
+])
+const SHELL_KEYS = new Set([
+  'bg', 'border', 'hover-bg', 'accent', 'accent-contrast', 'active-bg', 'text', 'text-muted', 'text-strong',
 ])
 
 const hueOf = (h: Hue | ColourDecl, fallbackChroma: number) =>
@@ -112,6 +115,13 @@ export function resolveTheme(decl: ThemeDecl): ThemeResult {
         `"${key}" is not in the theme vocabulary. Taking it and ignoring it would leave a `
         + `declaration that looks answered and a screen that is not. `
         + `Known keys: ${[...KEYS].join(', ')}.`)
+    }
+  }
+
+  for (const key of Object.keys(decl.shell ?? {})) {
+    if (!SHELL_KEYS.has(key)) {
+      say('error', 'UNKNOWN_KEY', `shell.${key}`,
+        `"${key}" is not an admin-shell colour. Known: ${[...SHELL_KEYS].join(', ')}.`)
     }
   }
 
@@ -431,6 +441,7 @@ export function resolveTheme(decl: ThemeDecl): ThemeResult {
     levels,
     font: { sans: decl.font?.sans ?? FONT.sans, mono: decl.font?.mono ?? FONT.mono },
     static: { ...STATIC },
+    shell: Object.fromEntries(Object.entries(decl.shell ?? {}).filter(([, v]) => v != null)) as Record<string, string>,
   }
 
   return { theme, diagnostics, ok: !diagnostics.some((d) => d.severity === 'error') }

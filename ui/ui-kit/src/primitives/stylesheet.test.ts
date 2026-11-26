@@ -166,3 +166,39 @@ describe('⛔ hover and press must move AWAY from whatever is underneath', () =>
     expect(rule).not.toMatch(/background\s*:/)
   })
 })
+
+describe('⛔ kit.css là TRỌN BỘ — app không phải nạp thêm tokens.css', () => {
+  it('mọi biến --fos-* mà tokens.css khai, stylesheet của DQA_THEME cũng khai', async () => {
+    const { readFileSync } = await import('node:fs')
+    const src = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8')
+    const names = [...new Set([...src.matchAll(/(--fos-[\w-]+)\s*:/g)].map((m) => m[1]))]
+    expect(names.length).toBeGreaterThan(50)
+    expect(names.filter((n) => !css.includes(`${n}:`))).toEqual([])
+  })
+
+  it('nhóm thanh bên đi theo chủ đề: DQA_THEME có, chủ đề không khai thì không có', () => {
+    expect(css).toContain('--fos-sidebar-bg: #08213f;')
+    expect(css).toContain('--fos-sidebar-text-strong: #f5f6f8;')
+    const bare = resolveTheme({ primary: { hue: 30, chroma: 0.15 } }).theme
+    expect(emitStylesheet(bare)).not.toContain('sidebar')
+    const own = resolveTheme({ ...DQA_THEME, shell: { ...DQA_THEME.shell, bg: '#101010' } }).theme
+    expect(emitStylesheet(own)).toContain('--fos-sidebar-bg: #101010;')
+  })
+
+  it('đổi tiền tố thì nhóm thanh bên đổi theo', () => {
+    expect(emitStylesheet(theme, { prefix: 'x' })).toContain('--x-sidebar-active-bg:')
+  })
+
+  it('thẻ có khoảng giữa hình và chữ', () => {
+    const rule = strip(css).match(/\.fos-tab \{[^}]*\}/)?.[0] ?? ''
+    expect(rule).toMatch(/gap: var\(--fos-s2\)/)
+  })
+})
+
+describe('shell: tên lạ thì báo, không nuốt', () => {
+  it('shell.sidebar-bg là lỗi', () => {
+    const r = resolveTheme({ ...DQA_THEME, shell: { 'sidebar-bg': '#000' } as never })
+    expect(r.ok).toBe(false)
+    expect(r.diagnostics.map((d) => d.where)).toContain('shell.sidebar-bg')
+  })
+})

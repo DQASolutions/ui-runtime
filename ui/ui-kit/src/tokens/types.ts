@@ -55,6 +55,11 @@ export type ColourDecl = number | { hue: number; chroma?: number; l?: number }
 /** @deprecated Use `ColourDecl`. Kept so 0.3.x callers keep compiling. */
 export type FlairDecl = ColourDecl
 
+/** The admin-shell colours a theme may declare — see `ThemeDecl.shell`. */
+export type ShellToken =
+  | 'bg' | 'border' | 'hover-bg' | 'accent' | 'accent-contrast' | 'active-bg'
+  | 'text' | 'text-muted' | 'text-strong'
+
 export interface ThemeDecl {
   /** Which way round the ladders run. */
   scheme?: 'light' | 'dark'
@@ -129,6 +134,15 @@ export interface ThemeDecl {
   radius?: 'sharp' | 'soft' | 'round'
 
   font?: { sans?: string; mono?: string }
+
+  /**
+   * The dark admin shell (sidebar) — passed through as `--<prefix>-sidebar-<name>`.
+   *
+   * ⚠️ A house choice, not something computed from a hue, so the engine has no
+   *    default: a theme without it emits no sidebar tokens. `DQA_THEME` declares
+   *    the house shell; spread it to keep them.
+   */
+  shell?: Partial<Record<ShellToken, string>>
 
   /**
    * The body size the whole type ladder is computed around.
@@ -223,6 +237,8 @@ export interface ResolvedTheme {
   text: Record<string, TextStep>
   font: { sans: string; mono: string }
   static: Record<string, string>
+  /** `ThemeDecl.shell`, as declared. Empty when the theme declares none. */
+  shell: Record<string, string>
 }
 
 /**

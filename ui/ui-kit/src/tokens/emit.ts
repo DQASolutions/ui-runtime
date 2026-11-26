@@ -127,6 +127,11 @@ export function emitCss(theme: ResolvedTheme, options: EmitOptions = {}): string
   out.push(v('font', theme.font.sans))
   out.push(v('mono', theme.font.mono))
 
+  if (Object.keys(theme.shell ?? {}).length) {
+    out.push('', '  /* ── admin shell (sidebar) — declared by the theme, passed through ─ */')
+    for (const [name, value] of Object.entries(theme.shell)) out.push(v(`sidebar-${name}`, value))
+  }
+
   if (tail) out.push('', tail.replace(/^/gm, '  ').trimEnd())
   out.push('}')
 

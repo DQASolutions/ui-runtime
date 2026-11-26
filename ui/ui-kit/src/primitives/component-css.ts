@@ -404,7 +404,9 @@ export function emitComponentCss(options: ComponentCssOptions = {}): string {
   )
   push(`.${p}-tabs`, { display: 'flex', gap: v('s3'), 'border-bottom': `1px solid ${v('line')}` })
   push(`.${p}-tab`, {
-    ...control, padding: `0 ${v('s4')}`, background: 'transparent',
+    /* `Tab` requires an icon, so the gap between it and the label is the
+       element's, not the app's — same step as rail-item and segmented-item. */
+    ...control, gap: v('s2'), padding: `0 ${v('s4')}`, background: 'transparent',
     border: '0', 'border-bottom': '2px solid transparent', 'border-radius': '0',
     ...type('tab', p),
   })

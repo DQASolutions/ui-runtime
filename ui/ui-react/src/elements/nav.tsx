@@ -32,8 +32,10 @@ export interface TabsProps {
   className?: string
 }
 
+/* ⛔ Hàng thẻ MANG LỚP CỦA NHÂN. Trước 0.2.2 nó chỉ mang `className` của nơi gọi,
+   nên luật `.fos-tabs` (vạch kẻ dưới, khoảng giữa các thẻ) không bao giờ áp được. */
 export const Tabs = ({ label, className, children }: TabsProps) => (
-  <div role="tablist" aria-label={label} className={className}>{children}</div>
+  <div role="tablist" aria-label={label} className={cx(cls('tabs'), className)}>{children}</div>
 )
 
 export interface TabProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
