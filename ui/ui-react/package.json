@@ -1,6 +1,6 @@
 {
   "name": "@dqa-ai-solutions/ui-react",
-  "version": "0.75.0",
+  "version": "0.76.0",
   "description": "The React half of a screen. @dqa-ai-solutions/ui-kit decides what an element must be; this draws it — the right tag, the right ARIA, focus and keyboard. Owns no decision and no colour: every class it writes is one the kit already emitted CSS for.",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,12 +21,12 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@dqa-ai-solutions/ui-kit": "^0.73.0",
+    "@dqa-ai-solutions/ui-kit": "^0.74.0",
     "react": ">=18"
   },
   "devDependencies": {
     "@dqa-ai-solutions/core-runtime": "^0.2.0",
-    "@dqa-ai-solutions/ui-kit": "^0.73.0",
+    "@dqa-ai-solutions/ui-kit": "^0.74.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^25.3.5",
     "@types/react": "^19.2.0",

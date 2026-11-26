@@ -1,6 +1,6 @@
 {
   "name": "@dqa-ai-solutions/ui-kit",
-  "version": "0.73.0",
+  "version": "0.74.0",
   "description": "The runtime half of a screen: token TYPES, the CSS a theme was generated into (tokens*.css), the five states every data surface must answer, action tiers, and view-models that turn a ViewContract into what to draw.",
   "license": "Apache-2.0",
   "repository": {

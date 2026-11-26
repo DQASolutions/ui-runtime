@@ -53,6 +53,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
    *    phẳng thành một thứ bấm được mà không mang một luật nào của nút.
    */
   as?: ElementType
+  /**
+   * ⛔ Not a heading. On a `<div>`, `title` is the browser's hover tooltip, so
+   *    `<CardHead title="…">` rendered an empty head. Put the heading in
+   *    children: `<CardHead><h2 className="fos-card-title">…</h2></CardHead>`.
+   */
+  title?: never
   children?: ReactNode
 }
 

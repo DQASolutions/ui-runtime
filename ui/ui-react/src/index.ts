@@ -28,6 +28,7 @@ export {
   Field, Select, Textarea,
   type FieldProps, type SelectProps, type TextareaProps,
 } from './elements/field.js'
+export { FieldRow, type FieldRowProps } from './elements/field-row.js'
 export {
   fieldAttributes, acceptItems, ACCEPT_ITEM,
   type DeclaredConstraints, type FieldAttributes,

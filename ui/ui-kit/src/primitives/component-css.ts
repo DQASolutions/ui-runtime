@@ -402,16 +402,25 @@ export function emitComponentCss(options: ComponentCssOptions = {}): string {
     '⭐ two levels, drawn differently on purpose: page tabs change WHAT the',
     'screen is; nested tabs change a slice of one thing.',
   )
-  push(`.${p}-tabs`, { display: 'flex', gap: v('s3'), 'border-bottom': `1px solid ${v('line')}` })
+  /* ⛔ A ROW OF TABS SCROLLS INSIDE ITSELF, IT NEVER WIDENS THE PAGE. Measured
+     0.2.2 at 375px: three short tabs made the page 401px wide, so the whole
+     screen scrolled sideways and every notice and table lost its right edge.
+     A tab label also never breaks onto two lines — "Chờ / duyệt" is not a tab. */
+  push(`.${p}-tabs`, {
+    display: 'flex', gap: v('s3'), 'border-bottom': `1px solid ${v('line')}`,
+    'overflow-x': 'auto', 'scrollbar-width': 'thin',
+  })
   push(`.${p}-tab`, {
     /* `Tab` requires an icon, so the gap between it and the label is the
        element's, not the app's — same step as rail-item and segmented-item. */
     ...control, gap: v('s2'), padding: `0 ${v('s4')}`, background: 'transparent',
+    'white-space': 'nowrap', 'flex-shrink': '0',
     border: '0', 'border-bottom': '2px solid transparent', 'border-radius': '0',
     ...type('tab', p),
   })
   push(`.${p}-tab:hover`, { color: v('ink') })
-  push(`.${p}-tab:focus-visible`, focusRing)
+  /* inset: the row scrolls, so a ring drawn outside the tab would be clipped */
+  push(`.${p}-tab:focus-visible`, { ...focusRing, 'outline-offset': '-2px' })
   push(`.${p}-tab[aria-selected="true"]`, { color: v('primary'), 'border-bottom-color': v('primary') })
   push(`.${p}-tab[aria-current="page"]`, { color: v('primary') })
   push(`.${p}-tab[disabled], .${p}-tab[aria-disabled="true"]`, off)
@@ -442,6 +451,26 @@ export function emitComponentCss(options: ComponentCssOptions = {}): string {
   )
   push(`.${p}-rail-item[data-state="unbuilt"], .${p}-rail-item[aria-disabled="true"]`, {
     color: v('ink-3'), cursor: 'default',
+  })
+  say(
+    '⭐ the dark admin shell: `.fos-rail--shell` reads the theme\'s `shell` colours',
+    '(`--fos-sidebar-*`). A theme that declares none falls back to ink-on-surface',
+    'turned round, so the variant never renders blank.',
+  )
+  const sb = (n: string, fallback: string) => `var(--${p}-sidebar-${n}, ${fallback})`
+  /* two classes: the layout layer draws `.fos-rail` after this one */
+  push(`.${p}-rail.${p}-rail--shell`, {
+    background: sb('bg', v('ink')), 'border-color': sb('border', v('ink-2')), color: sb('text', v('line')),
+  })
+  push(`.${p}-rail--shell .${p}-rail-item`, { color: sb('text', v('line')) })
+  push(`.${p}-rail--shell .${p}-rail-item:hover`, {
+    background: sb('hover-bg', 'transparent'), color: sb('text-strong', v('line')),
+  })
+  push(`.${p}-rail--shell .${p}-rail-item[aria-current="page"]`, {
+    background: sb('active-bg', 'transparent'), color: sb('accent', v('primary-bg')),
+  })
+  push(`.${p}-rail--shell .${p}-rail-item[data-state="unbuilt"], .${p}-rail--shell .${p}-rail-item[aria-disabled="true"]`, {
+    color: sb('text-muted', v('ink-3')),
   })
 
 

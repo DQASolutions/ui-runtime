@@ -180,7 +180,7 @@ describe('⛔ kit.css là TRỌN BỘ — app không phải nạp thêm tokens.c
     expect(css).toContain('--fos-sidebar-bg: #08213f;')
     expect(css).toContain('--fos-sidebar-text-strong: #f5f6f8;')
     const bare = resolveTheme({ primary: { hue: 30, chroma: 0.15 } }).theme
-    expect(emitStylesheet(bare)).not.toContain('sidebar')
+    expect(emitStylesheet(bare)).not.toMatch(/--fos-sidebar-[\w-]+:/) // read by .fos-rail--shell, never defined
     const own = resolveTheme({ ...DQA_THEME, shell: { ...DQA_THEME.shell, bg: '#101010' } }).theme
     expect(emitStylesheet(own)).toContain('--fos-sidebar-bg: #101010;')
   })
@@ -200,5 +200,24 @@ describe('shell: tên lạ thì báo, không nuốt', () => {
     const r = resolveTheme({ ...DQA_THEME, shell: { 'sidebar-bg': '#000' } as never })
     expect(r.ok).toBe(false)
     expect(r.diagnostics.map((d) => d.where)).toContain('shell.sidebar-bg')
+  })
+})
+
+describe('0.2.3 — hàng thẻ không làm tràn trang; thanh bên tối', () => {
+  const flat = strip(css)
+  const rule = (sel: string) => flat.match(new RegExp(`(^|\\n)${sel.replace(/[.[\]"=]/g, '\\$&')} \\{[^}]*\\}`))?.[0] ?? ''
+  it('.fos-tabs tự cuộn, .fos-tab không gãy dòng, vòng focus vẽ vào trong', () => {
+    expect(rule('.fos-tabs')).toMatch(/overflow-x: auto/)
+    expect(rule('.fos-tab')).toMatch(/white-space: nowrap/)
+    expect(rule('.fos-tab')).toMatch(/flex-shrink: 0/)
+    expect(rule('.fos-tab:focus-visible')).toMatch(/outline-offset: -2px/)
+  })
+  it('.fos-rail--shell đọc biến thanh bên, có đường lui khi chủ đề không khai', () => {
+    const r = rule('.fos-rail.fos-rail--shell')
+    expect(r).toMatch(/background: var\(--fos-sidebar-bg, var\(--fos-ink\)\)/)
+    expect(rule('.fos-rail--shell .fos-rail-item[aria-current="page"]')).toMatch(/--fos-sidebar-accent/)
+  })
+  it('lớp thanh bên tối đứng SAU khuôn bố cục không quan trọng — hai lớp thắng một', () => {
+    expect(css.indexOf('.fos-rail.fos-rail--shell {')).toBeGreaterThan(-1)
   })
 })

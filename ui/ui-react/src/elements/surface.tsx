@@ -55,6 +55,11 @@ export interface EmptyProps extends HTMLAttributes<HTMLDivElement> {
   compact?: boolean
   /** `p` khi nó là một câu; `div` khi nó chứa nhiều thứ. Mặc định `div`. */
   as?: 'div' | 'p' | 'li'
+  /**
+   * ⛔ Not a heading. On a `<div>`, `title` is the browser's hover tooltip, so
+   *    `<Empty title="…">` rendered no words at all. Put the words in children.
+   */
+  title?: never
   children?: ReactNode
 }
 
@@ -111,10 +116,22 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
   children?: ReactNode
 }
 
+/**
+ * ⭐ The common outline-icon grid (Lucide, Feather, Tabler, Heroicons outline):
+ *    24 units, no fill, a 2-unit stroke in the text colour. Before 0.2.3 the
+ *    `<svg>` carried none of this, so a path copied from any of those sets drew
+ *    as a black wedge or nothing at all. Every attribute here is overridable —
+ *    a filled glyph passes `fill="currentColor" stroke="none"`.
+ */
+const OUTLINE_24 = {
+  viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+  strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const,
+}
+
 export function Icon({ label, decorative, className, children, ...rest }: IconProps) {
   return (
     <svg
-      {...rest} className={cx(cls('icon'), className)}
+      {...OUTLINE_24} {...rest} className={cx(cls('icon'), className)}
       {...(decorative
         ? { 'aria-hidden': true as const, focusable: 'false' as const }
         : { role: 'img' as const, 'aria-label': label })}

@@ -1,6 +1,6 @@
 {
   "name": "@dqa-ai-solutions/ui-runtime",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "The screen layer: the kit (tokens, primitives, the lens over a view contract, the shell) at the root and its React renderer at ./react. Stands on @dqa-ai-solutions/core-runtime alone; loads in a browser.",
   "license": "Apache-2.0",
   "repository": {
@@ -57,8 +57,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@dqa-ai-solutions/ui-kit": "^0.73.0",
-    "@dqa-ai-solutions/ui-react": "^0.75.0"
+    "@dqa-ai-solutions/ui-kit": "^0.74.0",
+    "@dqa-ai-solutions/ui-react": "^0.76.0"
   },
   "devDependencies": {
     "@dqa-ai-solutions/core-runtime": "^0.2.0",

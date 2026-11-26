@@ -1,6 +1,6 @@
 {
   "name": "ui-runtime-workspace",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "Source of @dqa-ai-solutions/ui-runtime. The screen layer: the kit (tokens, primitives, the lens over a view contract, the shell) at the root and its React renderer at ./react. Stands on @dqa-ai-solutions/core-runtime alone; loads in a browser.",
   "license": "Apache-2.0",
